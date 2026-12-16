@@ -17,7 +17,7 @@ header{background:radial-gradient(#14215c2e 22%,transparent 24%) 0 0/12px 12px,#
 .largo{max-width:1040px;margin:auto}
 h1,h2{font-stretch:75%;font-weight:800;line-height:1}
 h1{font-size:clamp(3rem,11vw,7rem);text-shadow:.05em .05em 0 #ff5d8f;margin:1rem 0 .5rem}
-.lingue{display:flex;justify-content:flex-end;gap:.5rem}
+.lingue{display:flex;justify-content:flex-start;gap:.5rem}
 .lingue a{border:3px solid #14215c;background:#fff;padding:.3rem .9rem;font-weight:800;text-decoration:none}
 .lingue a[aria-current]{background:#14215c;color:#fff}
 .corpo{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:2.5rem;padding:2.5rem 1.25rem}
@@ -32,27 +32,41 @@ ul{padding:0}li{list-style:none;border-top:3px solid var(--fg)}
 li a{display:block;padding:.6rem 0;text-decoration:none;font-weight:700}
 li small{display:block;font-weight:400}
 footer{text-align:center;padding:2rem 1.25rem;border-top:3px solid var(--fg)}
-@media (max-width:700px){.corpo{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+h1 a{text-decoration:none}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;max-width:760px;padding:3rem 1.25rem;text-align:center;font-weight:800;font-size:1.3rem}
+.home a{text-decoration:none}
+.home span{display:block;aspect-ratio:1;border:4px solid #14215c;box-shadow:10px 10px 0 #ff5d8f;margin-bottom:1.5rem;background-position:center;background-size:cover}
+#c-info{background-image:url(cover-info.png),linear-gradient(#ffd51f,#ffd51f)}
+#c-ep{background-image:url(cover-episodi.png),linear-gradient(#8d9cff,#8d9cff)}
+.info,.torna{padding:2rem 1.25rem 0}
+.info{padding-bottom:3rem;max-width:700px}
+.info h2{margin-bottom:1rem}
+@media (max-width:700px){.home{grid-template-columns:1fr;max-width:380px}.corpo{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="largo">
 <nav class="lingue" aria-label="Lingua / Language"><a href="#it" id="l-it">Italiano</a><a href="#en" id="l-en">English</a></nav>
-<h1>Dazonnino</h1><p id="motto"></p>
+<h1><a id="logo" href="#it">Dazonnino</a></h1><p id="motto"></p>
 </div></header>
+<nav class="largo home" id="home"><a id="a-info"><span id="c-info"></span><b id="t-info"></b></a><a id="a-ep"><span id="c-ep"></span><b id="t-ep"></b></a></nav>
+<section class="largo info" id="info"><p><a id="torna-info">← Home</a></p><h2 id="t-serie"></h2><p id="testo"></p></section>
+<div id="episodi"><p class="largo torna"><a id="torna-ep">← Home</a></p>
 <div class="largo corpo">
 <main id="strisce"></main>
 <aside><h2 id="t-archivio"></h2><ul id="archivio"></ul></aside>
+</div>
 </div>
 <footer id="piede"></footer>
 <script>
 // Nuova striscia: aggiungi una riga in fondo. img è il file (uno per lingua).
 const blog = {
- it:{motto:"Una striscia nuova ogni settimana.",archivio:"Tutte le strisce",piede:"I disegni appartengono ai rispettivi autori.",vuota:"Vignetta",strisce:[
+ it:{serie:"Informazioni sulla serie",leggi:"Clicca qui per leggere gli episodi",info:"Scrivi qui di cosa parla la serie.",motto:"Una striscia nuova ogni settimana.",archivio:"Tutte le strisce",piede:"I disegni appartengono ai rispettivi autori.",vuota:"Vignetta",strisce:[
   {titolo:"Prima striscia",data:"2 dicembre 2026",img:""},
   {titolo:"Seconda striscia",data:"9 dicembre 2026",img:""},
   {titolo:"Terza striscia",data:"16 dicembre 2026",img:""}]},
- en:{motto:"A new comic strip every week.",archivio:"All strips",piede:"All artwork belongs to its authors.",vuota:"Panel",strisce:[
+ en:{serie:"About the series",leggi:"Click here to read the episodes",info:"Write here what the series is about.",motto:"A new comic strip every week.",archivio:"All strips",piede:"All artwork belongs to its authors.",vuota:"Panel",strisce:[
   {titolo:"First strip",data:"December 2, 2026",img:""},
   {titolo:"Second strip",data:"December 9, 2026",img:""},
   {titolo:"Third strip",data:"December 16, 2026",img:""}]}
@@ -68,13 +82,23 @@ function mostra(){
     const lista = b.strisce.map((s,i)=>({...s,id:`${lingua}-${i+1}`})).reverse();
     document.documentElement.lang = lingua;
     $("motto").textContent = b.motto;
+    $("t-info").textContent = $("t-serie").textContent = b.serie;
+    $("t-ep").textContent = b.leggi;
+    $("testo").textContent = b.info;
+    $("logo").href = $("torna-info").href = $("torna-ep").href = "#"+lingua;
+    $("a-info").href = `#${lingua}-info`;
+    $("a-ep").href = `#${lingua}-strisce`;
     $("t-archivio").textContent = b.archivio;
     $("piede").textContent = b.piede;
     $("strisce").innerHTML = lista.map(s=>`<article id="${s.id}"><h2>${s.titolo}</h2><p>${s.data}</p><div class="tavola">${s.img ? `<img src="${s.img}" alt="${s.titolo}" loading="lazy">` : `<div class="vignette">${[1,2,3].map(n=>`<span aria-label="${b.vuota} ${n}">${n}</span>`).join("")}</div>`}</div></article>`).join("");
     $("archivio").innerHTML = lista.map(s=>`<li><a href="#${s.id}">${s.titolo}<small>${s.data}</small></a></li>`).join("");
     for(const l of ["it","en"]) l===lingua ? $("l-"+l).setAttribute("aria-current","page") : $("l-"+l).removeAttribute("aria-current");
   }
-  const bersaglio = h.includes("-") && $(h);
+  const vista = h.endsWith("-info") ? "info" : h.includes("-") ? "episodi" : "home";
+  for(const v of ["home","info","episodi"]) $(v).hidden = v !== vista;
+  const coda = vista === "info" ? "-info" : vista === "episodi" ? "-strisce" : "";
+  for(const l of ["it","en"]) $("l-"+l).href = "#"+l+coda;
+  const bersaglio = vista === "episodi" && $(h);
   bersaglio ? bersaglio.scrollIntoView() : scrollTo(0,0);
 }
 addEventListener("hashchange",mostra);
