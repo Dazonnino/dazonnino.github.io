@@ -33,6 +33,9 @@ li a{display:block;padding:.6rem 0;text-decoration:none;font-weight:700}
 li small{display:block;font-weight:400}
 footer{text-align:center;padding:2rem 1.25rem;border-top:3px solid var(--fg)}
 [hidden]{display:none!important}
+#strisce img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);cursor:zoom-out}
+#lb img{max-width:100vw;max-height:100%;object-fit:contain;background:#fff}
 #banner,header.foto h1{display:none}
 header.foto #banner{display:block;margin:1rem 0 .75rem}
 #banner img{display:block;width:100%;border:4px solid #14215c}
@@ -62,6 +65,7 @@ h1 a{text-decoration:none}
 <aside><h2 id="t-archivio"></h2><ul id="archivio"></ul></aside>
 </div>
 </div>
+<div id="lb" hidden><img alt=""></div>
 <footer id="piede"></footer>
 <script>
 // NUOVO EPISODIO: aggiungi una riga in fondo all'elenco: ["anno-mese-giorno","Titolo italiano","English title"],
@@ -109,7 +113,11 @@ function mostra(){
   const bersaglio = vista === "episodi" && $(h);
   bersaglio ? bersaglio.scrollIntoView() : scrollTo(0,0);
 }
-addEventListener("hashchange",mostra);
+const lb = $("lb");
+$("strisce").addEventListener("click",e=>{if(e.target.tagName==="IMG"){lb.firstElementChild.src=e.target.src;lb.firstElementChild.alt=e.target.alt;lb.hidden=false}});
+lb.onclick = () => lb.hidden = true;
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});
+addEventListener("hashchange",()=>{lb.hidden=true;mostra()});
 mostra();
 </script>
 </body>
