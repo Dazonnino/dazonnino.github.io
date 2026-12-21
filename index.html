@@ -13,12 +13,13 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.5 'Bricolage Grotesque',system-ui,sans-serif}
 a{color:inherit}a:focus-visible{outline:3px solid #ff5d8f;outline-offset:3px}
-header{background:radial-gradient(#14215c2e 22%,transparent 24%) 0 0/12px 12px,#ffd51f;color:#14215c;border-bottom:4px solid #14215c;padding:1.5rem 1.25rem}
+header{padding:1.25rem 1.25rem 0}
 .largo{max-width:1040px;margin:auto}
 h1,h2{font-stretch:75%;font-weight:800;line-height:1}
-h1{font-size:clamp(3rem,11vw,7rem);text-shadow:.05em .05em 0 #ff5d8f;margin:1rem 0 .5rem}
+.solo-lettori{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#motto{margin:1.75rem 0 0;font-weight:800;font-stretch:75%;font-size:clamp(1.4rem,5vw,2rem);line-height:1.1}
 .lingue{display:flex;justify-content:flex-start;gap:.5rem}
-.lingue a{border:3px solid #14215c;background:#fff;padding:.3rem .9rem;font-weight:800;text-decoration:none}
+.lingue a{border:3px solid #14215c;background:#fff;color:#14215c;padding:.3rem .9rem;font-weight:800;text-decoration:none}
 .lingue a[aria-current]{background:#14215c;color:#fff}
 .corpo{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:2.5rem;padding:2.5rem 1.25rem}
 article{margin-bottom:3.5rem;scroll-margin-top:1rem}
@@ -36,10 +37,29 @@ footer{text-align:center;padding:2rem 1.25rem;border-top:3px solid var(--fg)}
 #strisce img{cursor:zoom-in}
 #lb{position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);cursor:zoom-out}
 #lb img{max-width:100%;max-height:100vh;max-height:100dvh;object-fit:contain;background:#fff}
-#banner,header.foto h1{display:none}
-header.foto #banner{display:block;margin:1rem 0 .75rem}
-#banner img{display:block;width:100%;border:4px solid #14215c}
-h1 a{text-decoration:none}
+#banner{display:block;margin:1rem 0 0;border:4px solid #14215c;box-shadow:10px 10px 0 #ff5d8f;overflow:hidden}
+.scena{position:relative;aspect-ratio:1200/520;overflow:hidden;background:linear-gradient(#a8d8f3,#d9f0fb);--nave-top:2%;--nave-h:90%;--mare1:82%;--mare2:89%}
+.scena>*{position:absolute}
+.titolo{left:3%;top:50%;width:42%;height:auto;transform:translateY(-55%);z-index:5}
+.nuvole{top:0;left:0;width:200%;height:100%;display:flex;animation:scorri 120s linear infinite}
+.meta{position:relative;width:50%;height:100%}
+.meta span{position:absolute;display:block}
+.meta svg{display:block;width:100%;height:auto}
+.onda{left:0;width:200%;height:auto;display:block}
+.onda path{stroke:#14215c;stroke-width:4;vector-effect:non-scaling-stroke}
+.dietro{top:var(--mare1);animation:scorri 28s linear infinite}
+.dietro path{fill:#5aa2dd}
+.davanti{top:var(--mare2);animation:scorri 15s linear infinite reverse}
+.davanti path{fill:#1d5fa6}
+.nave{top:var(--nave-top);right:3%;height:var(--nave-h);aspect-ratio:906/1070;transform-origin:50% 92%;animation:rolla 6s ease-in-out infinite}
+.nave img{position:absolute;display:block;max-width:none}
+.scafo{inset:0;width:100%;height:100%}
+.gabbia{left:0.442%;top:69.907%;width:26.490%;height:auto;transform-origin:93.33% 1.43%;animation:oscilla 3.4s ease-in-out infinite}
+@keyframes scorri{to{transform:translateX(-50%)}}
+@keyframes rolla{0%,100%{transform:translateY(1%) rotate(-2.5deg)}50%{transform:translateY(-1.5%) rotate(2.5deg)}}
+@keyframes oscilla{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.scena *{animation:none!important}}
+@media (max-width:640px){.scena{aspect-ratio:9/10;--nave-top:27%;--nave-h:65%;--mare1:85%;--mare2:91%}.titolo{left:50%;top:3%;width:82%;transform:translateX(-50%)}.nave{right:5%}}
 .home{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;max-width:760px;padding:3rem 1.25rem;text-align:center;font-weight:800;font-size:1.3rem}
 .home a{text-decoration:none}
 .home span{display:block;aspect-ratio:1;border:4px solid #14215c;box-shadow:10px 10px 0 #ff5d8f;margin-bottom:1.5rem;background-position:center;background-size:cover}
@@ -54,8 +74,17 @@ h1 a{text-decoration:none}
 <body>
 <header><div class="largo">
 <nav class="lingue" aria-label="Lingua / Language"><a href="#it" id="l-it">Italiano</a><a href="#en" id="l-en">English</a></nav>
-<a id="banner" href="#it"><img src="header.png" alt="Dazonnino" onload="this.closest('header').classList.add('foto')"></a>
-<h1><a id="logo" href="#it">Dazonnino</a></h1><p id="motto"></p>
+<h1 class="solo-lettori">Dazonnino</h1>
+<a id="banner" href="#it" aria-label="Dazonnino, vai alla home">
+<div class="scena">
+<div class="nuvole" id="nuvole"></div>
+<svg class="onda dietro" viewBox="0 0 2400 400" aria-hidden="true"><path id="m-dietro"/></svg>
+<div class="nave"><img class="scafo" src="nave.png" alt=""><img class="gabbia" src="gabbia.png" alt=""></div>
+<svg class="onda davanti" viewBox="0 0 2400 400" aria-hidden="true"><path id="m-davanti"/></svg>
+<img class="titolo" src="titolo.png" alt="">
+</div>
+</a>
+<p id="motto"></p>
 </div></header>
 <nav class="largo home" id="home"><a id="a-info"><span id="c-info"></span><b id="t-info"></b></a><a id="a-ep"><span id="c-ep"></span><b id="t-ep"></b></a></nav>
 <section class="largo info" id="info"><p><a id="torna-info">← Home</a></p><h2 id="t-serie"></h2><p id="testo"></p></section>
@@ -79,6 +108,16 @@ const blog = {
  en:{serie:"About the series",leggi:"Click here to read the episodes",info:"Write here what the series is about.",motto:"A new comic strip every week.",archivio:"All strips",piede:"All artwork belongs to its authors.",vuota:"Panel",locale:"en-US"}
 };
 const $ = id => document.getElementById(id);
+// Banner: nuvole e onde (si possono ritoccare le posizioni: [da sinistra %, dall'alto %, larghezza %])
+(function(){
+  const nuvola='<svg viewBox="0 0 120 70" aria-hidden="true"><path d="M22 64C6 64 4 42 24 40C22 22 50 14 62 30C72 14 104 22 100 44C118 44 118 64 100 64Z" fill="#fff" stroke="#14215c" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const N=[[3,8,10],[22,52,8],[38,5,9],[57,30,11],[76,6,9],[88,50,7]];
+  const meta='<div class="meta">'+N.map(([x,y,w])=>'<span style="left:'+x+'%;top:'+y+'%;width:'+w+'%">'+nuvola+'</span>').join("")+'</div>';
+  $("nuvole").innerHTML=meta+meta;
+  const onda=r=>"M0 "+(r+4)+("a"+r+" "+r+" 0 0 1 "+2*r+" 0").repeat(2400/(2*r))+"V400H0Z";
+  $("m-dietro").setAttribute("d",onda(60));
+  $("m-davanti").setAttribute("d",onda(40));
+})();
 let attuale;
 function mostra(){
   const h = location.hash.slice(1);
@@ -96,7 +135,7 @@ function mostra(){
     $("t-info").textContent = $("t-serie").textContent = b.serie;
     $("t-ep").textContent = b.leggi;
     $("testo").textContent = b.info;
-    $("logo").href = $("banner").href = $("torna-info").href = $("torna-ep").href = "#"+lingua;
+    $("banner").href = $("torna-info").href = $("torna-ep").href = "#"+lingua;
     $("a-info").href = `#${lingua}-info`;
     $("a-ep").href = `#${lingua}-strisce`;
     $("t-archivio").textContent = b.archivio;
